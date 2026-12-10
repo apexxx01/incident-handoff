@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "status": "missing",
+  "reason": "The supplied captures do not establish this incident.",
+  "identity": {
+    "target": "legion-qnx",
+    "session": "boot:6b1a48e6",
+    "instance": "original"
+  },
+  "event": "IH incident run=ih-1796886402-565269 example application failure",
+  "code": 0,
+  "sample": false,
+  "recorded": true,
+  "capture_count": 1,
+  "captures": [
+    {
+      "capture": "replacement.log.capture.json",
+      "identity": {
+        "target": "legion-qnx",
+        "session": "boot:6b1a4fc7",
+        "instance": "replacement"
+      },
+      "kind": "recorded",
+      "release": "8.0.0",
+      "origin": "QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525",
+      "source": "replacement.log",
+      "sha256": "628379e7a5b68ceab14643a26c1c56a4744ac2200214c09507bb40fae679a61b",
+      "anchor_line": 1,
+      "pid": 483352,
+      "buffer_set": "ih_after_405525.483352",
+      "decision": "excluded",
+      "reason": "Different session, instance"
+    }
+  ],
+  "record": null,
+  "provenance": "Full native QNX exports from the supplied packet.",
+  "capture_mode": "reboot"
+}

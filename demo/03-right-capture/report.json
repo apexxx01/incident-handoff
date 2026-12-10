@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "status": "present",
+  "reason": "One exact record matches the requested instance and event.",
+  "identity": {
+    "target": "legion-qnx",
+    "session": "boot:6b1a48e6",
+    "instance": "original"
+  },
+  "event": "IH incident run=ih-1796886402-565269 example application failure",
+  "code": 0,
+  "sample": false,
+  "recorded": true,
+  "capture_count": 2,
+  "captures": [
+    {
+      "capture": "replacement.log.capture.json",
+      "identity": {
+        "target": "legion-qnx",
+        "session": "boot:6b1a4fc7",
+        "instance": "replacement"
+      },
+      "kind": "recorded",
+      "release": "8.0.0",
+      "origin": "QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525",
+      "source": "replacement.log",
+      "sha256": "628379e7a5b68ceab14643a26c1c56a4744ac2200214c09507bb40fae679a61b",
+      "anchor_line": 1,
+      "pid": 483352,
+      "buffer_set": "ih_after_405525.483352",
+      "decision": "excluded",
+      "reason": "Different session, instance"
+    },
+    {
+      "capture": "original.log.capture.json",
+      "identity": {
+        "target": "legion-qnx",
+        "session": "boot:6b1a48e6",
+        "instance": "original"
+      },
+      "kind": "recorded",
+      "release": "8.0.0",
+      "origin": "QNX 8.0.0 x86pc, 2026-12-10T07:06:43Z, slog2info -f -b ih_before_565269",
+      "source": "original.log",
+      "sha256": "bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1",
+      "anchor_line": 1,
+      "pid": 651287,
+      "buffer_set": "ih_before_565269.651287",
+      "decision": "matched",
+      "reason": "1 exact match(es) after the instance anchor"
+    }
+  ],
+  "record": {
+    "capture": "original.log.capture.json",
+    "source": "before/slog2.log",
+    "sha256": "bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1",
+    "line": 2,
+    "anchor_line": 1,
+    "anchor_raw": "1796886402.312        ih_before_565269.651287               stdout*     0  IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original",
+    "timestamp": "1796886402.322",
+    "pid": 651287,
+    "buffer": "stdout",
+    "buffer_set": "ih_before_565269.651287",
+    "oldest_present": false,
+    "raw": "1796886402.322        ih_before_565269.651287               stdout      0  IH incident run=ih-1796886402-565269 example application failure"
+  },
+  "provenance": "Full native QNX exports from the supplied packet.",
+  "capture_mode": "reboot"
+}
