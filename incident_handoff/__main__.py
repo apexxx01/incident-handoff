@@ -383,6 +383,12 @@ def main():
     verify.add_argument("request", type=Path)
     verify.add_argument("captures", type=Path, nargs="+")
     verify.add_argument("--output", type=Path, required=True, help="new directory for the HTML and JSON")
+    review = commands.add_parser("review", help="review packed logs without writing a request JSON file")
+    review.add_argument("captures", type=Path, nargs="+")
+    for field in ("target", "session", "instance", "event"):
+        review.add_argument(f"--{field}", required=True)
+    review.add_argument("--code", type=int, required=True, help="native slog2 event code")
+    review.add_argument("--output", type=Path, required=True, help="new output directory")
     args = parser.parse_args()
 
     try:
@@ -405,7 +411,8 @@ def main():
         elif args.command == "pack":
             print(pack_capture(args))
         else:
-            result = correlate(Request.read(args.request), args.captures)
+            request = Request.from_dict(vars(args)) if args.command == "review" else Request.read(args.request)
+            result = correlate(request, args.captures)
             report = write_report(result, args.output)
             print(f"{STATUS[result['status']]}: {report.resolve()}")
             return {"present": 0, "missing": 1, "unresolved": 2}[result["status"]]

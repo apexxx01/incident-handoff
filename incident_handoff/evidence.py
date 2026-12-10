@@ -38,7 +38,10 @@ class Request:
 
     @classmethod
     def read(cls, path):
-        data = read_metadata(path)
+        return cls.from_dict(read_metadata(path))
+
+    @classmethod
+    def from_dict(cls, data):
         code = data.get("code")
         if type(code) is not int or not 0 <= code <= 65535:
             raise InputError("code must be an integer from 0 to 65535")

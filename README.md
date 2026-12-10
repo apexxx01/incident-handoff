@@ -44,7 +44,7 @@ The archive importer derives the requested boot, instance, event and code from t
 python3 -m incident_handoff benchmark
 ```
 
-On **43 controlled input orders**, the verifier returned the intended verdict and source every time. First-text-match was correct on **7 of 43**. The cases cover deliberate identity decoys, two distinct candidate records, a malformed capture and an empty result. This measures decision accuracy on these fixtures. It does not measure field performance or time saved.
+On **43 controlled input orders**, the verifier returned the intended verdict and source every time. A filter given the correct target, boot, instance, PID-qualified buffer and exact event got **37 of 43**. It agreed on all readable inputs and accepted the valid line beside a malformed export in six permutations of one scenario. The verifier asked for a clean packet in that case. First-text-match got **7 of 43**. These are fixture decisions. Operator time and field performance remain unmeasured.
 
 ## Review your own logs
 
@@ -52,17 +52,19 @@ Export plain UTF-8 `slog2info -f` output using the default realtime clock, witho
 
 ```sh
 python3 -m incident_handoff pack original.log \
-  --target lab-qnx --session boot-7 --instance app-1 --release 8.0.6 \
+  --target lab-qnx --session boot-7 --instance app-1 --release 8.0.0 \
   --anchor 'worker started run=first' --origin 'Operator export from bench QNX VM'
 ```
 
-Use a request JSON with `version: 1`, `target`, `session`, `instance`, the integer `code` and exact parsed `event`. Then run:
+Pass the requested identity and event directly. Add any other capture manifests to check the exports together.
 
 ```sh
-python3 -m incident_handoff verify request.json original.log.capture.json --output out/check
+python3 -m incident_handoff review original.log.capture.json \
+  --target lab-qnx --session boot-7 --instance app-1 \
+  --event 'configuration open failed' --code 17 --output out/check
 ```
 
-Add more capture manifests as positional arguments. Exit codes are **0** for one source match, **1** for missing evidence and **2** for invalid input or ambiguity. Target and identity metadata come from the recorder. SHA-256 checks the supplied bytes. The verdict covers the packet and preserves uncertainty about earlier or uncollected records.
+For automation with a saved request, use `verify request.json original.log.capture.json --output out/check` with the same identity and event fields and `version: 1`. Exit codes are **0** for one source match, **1** for missing evidence and **2** for invalid input or ambiguity. Target and identity metadata come from the recorder. SHA-256 checks the supplied bytes. The verdict covers the packet and preserves uncertainty about earlier or uncollected records.
 
 ```sh
 python3 -m unittest discover -s tests -v

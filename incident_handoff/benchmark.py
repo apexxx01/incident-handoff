@@ -9,6 +9,26 @@ import tempfile
 from .evidence import Identity, Request, correlate
 
 
+def scoped_filter(request, paths, expected_buffer):
+    """Filter by known identity, PID-qualified buffer and exact event, then abstain on duplicates."""
+    matches = {}
+    for path in paths:
+        capture = json.loads(path.read_text(encoding="utf-8"))
+        if Identity.from_dict(capture) != request.identity:
+            continue
+        log = path.parent / capture["log"]
+        for line in log.read_text(encoding="utf-8").splitlines():
+            columns = line.split(maxsplit=4)
+            if (len(columns) == 5 and (columns[1], columns[2].rstrip("*")) == expected_buffer
+                    and columns[3] == str(request.code) and columns[4] == request.event):
+                matches.setdefault(tuple(columns), log.name)
+    if len(matches) > 1:
+        return "unresolved", None
+    if matches:
+        return "present", next(iter(matches.values()))
+    return "missing", None
+
+
 def benchmark(target, before, after):
     request = Request(Identity(target, before["boot"], "original"), before["event"], before["code"])
 
@@ -16,6 +36,8 @@ def benchmark(target, before, after):
         directory = Path(scratch)
         text = before["contents"].decode("utf-8")
         first, second = text.splitlines()
+        anchor_columns = first.split(maxsplit=4)
+        expected_buffer = (anchor_columns[1], anchor_columns[2].rstrip("*"))
         def manifest(name, metadata, contents, **identity):
             log = directory / f"{name}.log"
             log.write_bytes(contents)
@@ -50,13 +72,14 @@ def benchmark(target, before, after):
         )
         totals = []
         for label, candidates, expected in cases:
-            total = exact_correct = handoff_correct = 0
+            total = exact_correct = scoped_correct = handoff_correct = 0
             for ordered in permutations(candidates):
                 total += 1
                 result = correlate(request, ordered)
                 expected_source = "original.log" if expected == "present" else None
                 chosen = result["record"]["source"] if result["record"] else None
                 handoff_correct += result["status"] == expected and chosen == expected_source
+                scoped_correct += scoped_filter(request, ordered, expected_buffer) == (expected, expected_source)
                 # Baseline returns the first file containing the requested event text.
                 baseline = None
                 for path in ordered:
@@ -67,13 +90,16 @@ def benchmark(target, before, after):
                 exact_correct += expected != "unresolved" and baseline == expected_source
             totals.append({
                 "case": label, "expected": expected, "trials": total,
-                "first_text_match_correct": exact_correct, "handoff_correct": handoff_correct,
+                "first_text_match_correct": exact_correct, "scoped_filter_correct": scoped_correct,
+                "handoff_correct": handoff_correct,
             })
     return {
         "provenance": "Controlled permutations of normalized QNX capture records and derived controls",
         "benchmark_scope": "Decision accuracy on this fixture only",
+        "scoped_filter": "Filter on target, boot, instance, the original PID-qualified buffer, exact event and code. Abstain on distinct candidates. No export integrity or anchor verification.",
         "cases": totals,
         "trials": sum(row["trials"] for row in totals),
         "first_text_match_correct": sum(row["first_text_match_correct"] for row in totals),
+        "scoped_filter_correct": sum(row["scoped_filter_correct"] for row in totals),
         "handoff_correct": sum(row["handoff_correct"] for row in totals),
     }

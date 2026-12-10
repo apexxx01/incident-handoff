@@ -137,6 +137,20 @@ class EvidenceTests(unittest.TestCase):
                 self.assertNotIn("review-marker", note)
                 self.assertEqual(name == "present", "Source SHA-256" in note)
 
+    def test_review_command_accepts_request_fields_without_json(self):
+        manifest = self.make_capture("original", self.anchor + self.event)
+        output = self.directory / "review"
+        run = subprocess.run([
+            sys.executable, "-m", "incident_handoff", "review", str(manifest),
+            "--target", self.identity["target"], "--session", self.identity["session"],
+            "--instance", self.identity["instance"], "--event", "sensor read failed",
+            "--code", "17", "--output", str(output),
+        ], cwd=ROOT, capture_output=True)
+        self.assertEqual(0, run.returncode, run.stderr.decode())
+        report = json.loads((output / "report.json").read_text())
+        self.assertEqual("present", report["status"])
+        self.assertEqual(2, report["record"]["line"])
+
     def test_demo_produces_labelled_red_red_green_reports(self):
         output = self.directory / "demo"
         run = subprocess.run([
@@ -319,6 +333,8 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(43, result["trials"])
         self.assertEqual(43, result["handoff_correct"])
         self.assertEqual(7, result["first_text_match_correct"])
+        self.assertEqual(37, result["scoped_filter_correct"])
+        self.assertEqual(0, result["cases"][3]["scoped_filter_correct"])
 
 
 if __name__ == "__main__":
