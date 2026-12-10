@@ -190,6 +190,11 @@ SCRIPT = """
 const navigation = document.querySelector('.case-tabs');
 const tabs = [...navigation.querySelectorAll('.case-tab')];
 const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+const stacked = window.matchMedia('(max-width: 480px)');
+
+function syncTabOrientation() {
+  navigation.setAttribute('aria-orientation', stacked.matches ? 'vertical' : 'horizontal');
+}
 
 function selectCase(index, focus = false) {
   tabs.forEach((tab, position) => {
@@ -206,6 +211,8 @@ function caseFromLocation() {
 }
 
 navigation.setAttribute('role', 'tablist');
+stacked.addEventListener('change', syncTabOrientation);
+syncTabOrientation();
 tabs.forEach((tab, index) => {
   tab.setAttribute('role', 'tab');
   tab.setAttribute('aria-controls', panels[index].id);
@@ -220,8 +227,8 @@ tabs.forEach((tab, index) => {
   });
   tab.addEventListener('keydown', event => {
     const next = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
+      [stacked.matches ? 'ArrowUp' : 'ArrowLeft']: (index + tabs.length - 1) % tabs.length,
+      [stacked.matches ? 'ArrowDown' : 'ArrowRight']: (index + 1) % tabs.length,
       Home: 0,
       End: tabs.length - 1,
       ' ': index,
@@ -366,12 +373,13 @@ def _case_summary(report, selected, case_path):
 
     observed = selected.get("identity") or {}
     expected = report["identity"]
+    recover = (f'Request the retained slog2 export for boot <code>{_html(expected["session"])}</code> '
+               f'and instance <code>{_html(expected["instance"])}</code>.')
     if observed and any(observed.get(key) != expected[key] for key in ("target", "session", "instance")):
         differences = [label.lower() for key, label in IDENTITY_FIELDS if observed.get(key) != expected[key]]
         explanation = f'Capture excluded: different {", ".join(differences)}.'
-        next_step = "Add the retained export from the original instance."
-        return "Excluded", explanation, next_step
-    return "Source missing", _html(report["reason"]), "Recover the original export and check again."
+        return "Excluded", explanation, recover
+    return "Source missing", _html(report["reason"]), recover
 
 
 def render_review(cases, sample=False):

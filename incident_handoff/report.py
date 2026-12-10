@@ -130,7 +130,8 @@ def handoff_note(report):
             lines.append(f'Original export SHA-256 {original_digest}')
         lines.append("Attach the reviewed receipt when escalating this incident.")
     elif report["status"] == "missing":
-        lines.append("Recover the retained export for the requested boot and instance.")
+        lines.append(f'Request the retained slog2 export for boot {identity["session"]} '
+                     f'and instance {identity["instance"]} from target {identity["target"]}.')
     else:
         lines.append("Resolve invalid or competing captures before attributing this incident.")
     if provenance := report.get("provenance"):

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-mUGGfk8anYqCpa+xEOqjB4gNEP/zAM7tvLI+r2R1v6M='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-qHZ7yKo+HYuIMc9zQ8yqyMcxK1rV6ouEXEoehXG5Uks='">
 <title>Incident Handoff · QNX Evidence Review</title>
 <style>
 :root {
@@ -193,7 +193,7 @@ td:last-child { padding-right: 0; }
 <span class="status-dot" aria-hidden="true"></span><span>Original retained export
 <small class="case-outcome">Original confirmed</small></span></a></nav><article class="case-panel missing" id="case-1">
 <header class="verdict"><span class="status-dot" aria-hidden="true"></span>
-<div><h2>Evidence missing from packet</h2><p>Capture excluded: different boot session, app instance.</p><p class="next-step">Add the retained export from the original instance.</p></div></header>
+<div><h2>Evidence missing from packet</h2><p>Capture excluded: different boot session, app instance.</p><p class="next-step">Request the retained slog2 export for boot <code>boot:6b1a48e6</code> and instance <code>original</code>.</p></div></header>
 <div class="review-grid"><section>
 <h3 class="section-title">Identity comparison</h3>
 <table>
@@ -213,7 +213,7 @@ td:last-child { padding-right: 0; }
 <a href="01-replacement/report.json">JSON receipt</a></div></footer>
 </article><article class="case-panel missing" id="case-2">
 <header class="verdict"><span class="status-dot" aria-hidden="true"></span>
-<div><h2>Evidence missing from packet</h2><p>Capture excluded: different boot session.</p><p class="next-step">Add the retained export from the original instance.</p></div></header>
+<div><h2>Evidence missing from packet</h2><p>Capture excluded: different boot session.</p><p class="next-step">Request the retained slog2 export for boot <code>boot:6b1a48e6</code> and instance <code>original</code>.</p></div></header>
 <div class="review-grid"><section>
 <h3 class="section-title">Identity comparison</h3>
 <table>
@@ -257,6 +257,11 @@ td:last-child { padding-right: 0; }
 const navigation = document.querySelector('.case-tabs');
 const tabs = [...navigation.querySelectorAll('.case-tab')];
 const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+const stacked = window.matchMedia('(max-width: 480px)');
+
+function syncTabOrientation() {
+  navigation.setAttribute('aria-orientation', stacked.matches ? 'vertical' : 'horizontal');
+}
 
 function selectCase(index, focus = false) {
   tabs.forEach((tab, position) => {
@@ -273,6 +278,8 @@ function caseFromLocation() {
 }
 
 navigation.setAttribute('role', 'tablist');
+stacked.addEventListener('change', syncTabOrientation);
+syncTabOrientation();
 tabs.forEach((tab, index) => {
   tab.setAttribute('role', 'tab');
   tab.setAttribute('aria-controls', panels[index].id);
@@ -287,8 +294,8 @@ tabs.forEach((tab, index) => {
   });
   tab.addEventListener('keydown', event => {
     const next = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
+      [stacked.matches ? 'ArrowUp' : 'ArrowLeft']: (index + tabs.length - 1) % tabs.length,
+      [stacked.matches ? 'ArrowDown' : 'ArrowRight']: (index + 1) % tabs.length,
       Home: 0,
       End: tabs.length - 1,
       ' ': index,
