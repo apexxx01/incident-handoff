@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "target": "legion-qnx",
+  "capture_mode": "reboot",
+  "original": {
+    "boot": "boot:6b1a48e6",
+    "release": "8.0.0",
+    "platform": "QNX 8.0.0 x86pc",
+    "utc": "2026-12-10T07:06:43Z",
+    "command": "slog2info -f -b ih_before_565269",
+    "digest": "bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1",
+    "anchor": "IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original",
+    "event": "IH incident run=ih-1796886402-565269 example application failure",
+    "code": 0,
+    "rows": [
+      {
+        "time": "1796886402.312",
+        "buffer_set": "ih_before_565269.651287",
+        "buffer": "stdout",
+        "oldest": true,
+        "code": 0,
+        "message": "IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original"
+      },
+      {
+        "time": "1796886402.322",
+        "buffer_set": "ih_before_565269.651287",
+        "buffer": "stdout",
+        "oldest": false,
+        "code": 0,
+        "message": "IH incident run=ih-1796886402-565269 example application failure"
+      }
+    ],
+    "native_lines": [
+      1,
+      2
+    ]
+  },
+  "replacement": {
+    "boot": "boot:6b1a4fc7",
+    "release": "8.0.0",
+    "platform": "QNX 8.0.0 x86pc",
+    "utc": "2026-12-10T07:09:37Z",
+    "command": "slog2info -f -b ih_after_405525",
+    "digest": "628379e7a5b68ceab14643a26c1c56a4744ac2200214c09507bb40fae679a61b",
+    "anchor": "IH start run=ih-1796886402-565269 boot=boot:6b1a4fc7 instance=replacement",
+    "event": "IH healthy run=ih-1796886402-565269 replacement active",
+    "code": 0,
+    "rows": [
+      {
+        "time": "1796886576.175",
+        "buffer_set": "ih_after_405525.483352",
+        "buffer": "stdout",
+        "oldest": true,
+        "code": 0,
+        "message": "IH start run=ih-1796886402-565269 boot=boot:6b1a4fc7 instance=replacement"
+      },
+      {
+        "time": "1796886576.193",
+        "buffer_set": "ih_after_405525.483352",
+        "buffer": "stdout",
+        "oldest": false,
+        "code": 0,
+        "message": "IH healthy run=ih-1796886402-565269 replacement active"
+      }
+    ]
+  }
+}

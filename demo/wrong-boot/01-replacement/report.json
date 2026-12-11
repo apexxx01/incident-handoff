@@ -9,9 +9,9 @@
   },
   "event": "IH incident run=ih-1796886402-565269 example application failure",
   "code": 0,
-  "sample": true,
+  "sample": false,
   "recorded": true,
-  "capture_count": 2,
+  "capture_count": 1,
   "captures": [
     {
       "capture": "replacement.log.capture.json",
@@ -30,27 +30,10 @@
       "buffer_set": "ih_after_405525.483352",
       "decision": "excluded",
       "reason": "Different session, instance"
-    },
-    {
-      "capture": "wrong-session-control.log.capture.json",
-      "identity": {
-        "target": "legion-qnx",
-        "session": "boot:6b1a4fc7",
-        "instance": "original"
-      },
-      "kind": "sample",
-      "release": "8.0.0",
-      "origin": "Synthetic wrong-session label on a copied record",
-      "source": "wrong-session-control.log",
-      "sha256": "bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1",
-      "anchor_line": 1,
-      "pid": 651287,
-      "buffer_set": "ih_before_565269.651287",
-      "decision": "excluded",
-      "reason": "Different session"
     }
   ],
   "record": null,
   "provenance": "Full native QNX exports from the supplied packet.",
-  "capture_mode": "reboot"
+  "capture_mode": "reboot",
+  "replacement_event_identical": false
 }

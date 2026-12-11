@@ -1,62 +1,75 @@
 {
   "version": 1,
   "target": "legion-qnx",
+  "capture_mode": "restart-sigabrt",
   "original": {
-    "boot": "boot:6b1a48e6",
+    "boot": "boot:6b1c3661",
     "release": "8.0.0",
     "platform": "QNX 8.0.0 x86pc",
-    "utc": "2026-12-10T07:06:43Z",
-    "command": "slog2info -f -b ih_before_565269",
-    "digest": "bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1",
-    "anchor": "IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original",
-    "event": "IH incident run=ih-1796886402-565269 example application failure",
+    "utc": "2026-12-11T17:54:31Z",
+    "command": "slog2info -f -l /dev/shmem/slogger2/ih_before_593941.692247",
+    "digest": "fd094cb7069b8c850c882948faa7510bd7f200c7c711f99c1c25c9d6a6248736",
+    "anchor": "IH start run=ih-1797011671-593941 boot=boot:6b1c3661 instance=original",
+    "event": "IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT",
     "code": 0,
     "rows": [
       {
-        "time": "1796886402.312",
-        "buffer_set": "ih_before_565269.651287",
+        "time": "1797011671.130",
+        "buffer_set": "ih_before_593941.692247",
         "buffer": "stdout",
         "oldest": true,
         "code": 0,
-        "message": "IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original"
+        "message": "IH start run=ih-1797011671-593941 boot=boot:6b1c3661 instance=original"
       },
       {
-        "time": "1796886402.322",
-        "buffer_set": "ih_before_565269.651287",
+        "time": "1797011671.130",
+        "buffer_set": "ih_before_593941.692247",
         "buffer": "stdout",
         "oldest": false,
         "code": 0,
-        "message": "IH incident run=ih-1796886402-565269 example application failure"
+        "message": "IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT"
       }
+    ],
+    "native_lines": [
+      3,
+      4
     ]
   },
   "replacement": {
-    "boot": "boot:6b1a4fc7",
+    "boot": "boot:6b1c3661",
     "release": "8.0.0",
     "platform": "QNX 8.0.0 x86pc",
-    "utc": "2026-12-10T07:09:37Z",
-    "command": "slog2info -f -b ih_after_405525",
-    "digest": "628379e7a5b68ceab14643a26c1c56a4744ac2200214c09507bb40fae679a61b",
-    "anchor": "IH start run=ih-1796886402-565269 boot=boot:6b1a4fc7 instance=replacement",
-    "event": "IH healthy run=ih-1796886402-565269 replacement active",
+    "utc": "2026-12-11T17:54:31Z",
+    "command": "slog2info -f -b ih_after_593941",
+    "digest": "299926749d197de45abd1a24f701911516f4c2b388c5ff63000cbc384c122d57",
+    "anchor": "IH start run=ih-1797011671-593941 boot=boot:6b1c3661 instance=replacement",
+    "event": "IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT",
     "code": 0,
     "rows": [
       {
-        "time": "1796886576.175",
-        "buffer_set": "ih_after_405525.483352",
+        "time": "1797011671.373",
+        "buffer_set": "ih_after_593941.847894",
         "buffer": "stdout",
         "oldest": true,
         "code": 0,
-        "message": "IH start run=ih-1796886402-565269 boot=boot:6b1a4fc7 instance=replacement"
+        "message": "IH start run=ih-1797011671-593941 boot=boot:6b1c3661 instance=replacement"
       },
       {
-        "time": "1796886576.193",
-        "buffer_set": "ih_after_405525.483352",
+        "time": "1797011671.373",
+        "buffer_set": "ih_after_593941.847894",
         "buffer": "stdout",
         "oldest": false,
         "code": 0,
-        "message": "IH healthy run=ih-1796886402-565269 replacement active"
+        "message": "IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT"
       }
     ]
+  },
+  "termination": {
+    "source": "termination.txt",
+    "method": "waitpid",
+    "pid": 692247,
+    "kind": "signal",
+    "signal": "SIGABRT",
+    "controlled": true
   }
 }

@@ -168,6 +168,13 @@ def read_collector_phase(source, phase, run_id, instance, mode):
     }
 
 
+def termination_evidence(pid):
+    return {
+        "source": "termination.txt", "method": "waitpid", "pid": pid,
+        "kind": "signal", "signal": "SIGABRT", "controlled": True,
+    }
+
+
 def load_pair(source):
     run_id = read_note(source / "run-id.txt")
     if not re.fullmatch(r"ih-[0-9]+-[0-9]+", run_id):
@@ -201,10 +208,7 @@ def load_pair(source):
             raise InputError("waitpid receipt must report SIGABRT for the original native PID")
         if Decimal(before["selected"][1].time) > Decimal(after["selected"][0].time):
             raise InputError("replacement anchor predates the original incident")
-        before["termination"] = {
-            "source": "termination.txt", "method": "waitpid", "pid": before["pid"],
-            "kind": "signal", "signal": "SIGABRT", "controlled": True,
-        }
+        before["termination"] = termination_evidence(before["pid"])
     return before, after, restart
 
 
@@ -220,24 +224,32 @@ def normalized_rows(records):
 
 def export_replay(source, output, target):
     before, after, restart = load_pair(source)
-    if restart:
-        raise InputError("the shareable replay exporter currently supports paired reboots")
-    write_json(output, {
+    packet = {
         "version": 1,
         "target": target,
+        "capture_mode": ("restart-sigabrt" if "termination" in before else "restart" if restart else "reboot"),
         "original": {
             key: before[key] for key in ("boot", "release", "platform", "utc", "command", "digest", "anchor", "event", "code")
-        } | {"rows": normalized_rows(before["selected"])},
+        } | {
+            "rows": normalized_rows(before["selected"]),
+            "native_lines": [record.line for record in before["selected"]],
+        },
         "replacement": {
             key: after[key] for key in ("boot", "release", "platform", "utc", "command", "digest", "anchor", "event", "code")
         } | {"rows": normalized_rows(after["selected"])},
-    })
+    }
+    if "termination" in before:
+        packet["termination"] = before["termination"]
+    write_json(output, packet)
     return output
 
 
 def load_replay(path):
     packet = read_metadata(path)
     target = required_text(packet, "target")
+    mode = packet.get("capture_mode", "reboot")
+    if mode not in ("reboot", "restart", "restart-sigabrt"):
+        raise InputError("invalid replay capture mode")
     pair = []
     for key in ("original", "replacement"):
         source = packet.get(key)
@@ -264,12 +276,37 @@ def load_replay(path):
             time, buffer_set, buffer, message = fields
             oldest = "*" if row["oldest"] else ""
             lines.append(f"{time} {buffer_set} {buffer}{oldest} {record_code} {message}\n")
-        info.update(code=code, contents="".join(lines).encode("utf-8"))
+        anchor, event = rows
+        pid = re.search(r"\.([1-9][0-9]*)$", anchor["buffer_set"])
+        if (pid is None or anchor["message"] != info["anchor"] or event["message"] != info["event"]
+                or event["code"] != code or anchor["buffer_set"] != event["buffer_set"]
+                or anchor["buffer"] != event["buffer"]):
+            raise InputError(f"{key}: replay row and capture metadata disagree")
+        if "native_lines" in source:
+            native_lines = source["native_lines"]
+            if (not isinstance(native_lines, list) or len(native_lines) != 2
+                    or any(type(line) is not int for line in native_lines)
+                    or not 0 < native_lines[0] < native_lines[1]):
+                raise InputError(f"{key}: invalid native source line numbers")
+            info["native_lines"] = native_lines
+        info.update(code=code, pid=int(pid[1]), contents="".join(lines).encode("utf-8"))
         pair.append(info)
-    return target, tuple(pair)
+    before, after = pair
+    restart = mode != "reboot"
+    if restart and (before["boot"] != after["boot"] or before["pid"] == after["pid"]
+                    or before["event"] != after["event"] or before["code"] != after["code"]):
+        raise InputError("restart replay requires one boot, different PIDs and the identical event")
+    if mode == "restart-sigabrt":
+        termination = termination_evidence(before["pid"])
+        if packet.get("termination") != termination:
+            raise InputError("signal replay requires the original PID's SIGABRT receipt")
+        before["termination"] = termination
+    elif "termination" in packet:
+        raise InputError("unexpected replay termination receipt")
+    return target, before, after, restart
 
 
-def generate_review(args, target, before, after, restart=False, replay=False):
+def generate_review(args, target, before, after, restart=False, replay=False, wrong_boot=None):
     # Keep logs and manifests in the staging directory. Only receipts leave it.
     with tempfile.TemporaryDirectory(prefix="incident-handoff-native-") as staged:
         staging = Path(staged)
@@ -280,31 +317,33 @@ def generate_review(args, target, before, after, restart=False, replay=False):
         })
         request = Request.read(request_path)
         manifests = {}
-        wrong_boot = after["boot"] if not restart else f'{before["boot"]}-synthetic'
-        for name, instance, info, control in (
+        capture_specs = [
             ("original", "original", before, False),
             ("replacement", "replacement", after, False),
-            ("wrong-session-control", "original", before, True),
-        ):
+        ]
+        if not restart:
+            capture_specs.append(("wrong-session-control", "original", before, True))
+        for name, instance, info, control in capture_specs:
             contents = info["contents"] if replay else bounded_read(info["path"], MAX_CAPTURE_BYTES)
             if not replay and hashlib.sha256(contents).hexdigest() != info["digest"]:
                 raise InputError(f"{name}: export changed while building the handoff")
             log = staging / f"{name}.log"
             log.write_bytes(contents)
             manifests[name] = pack_capture(argparse.Namespace(
-                log=log, target=target, session=wrong_boot if control else info["boot"],
+                log=log, target=target, session=after["boot"] if control else info["boot"],
                 instance=instance, anchor=info["anchor"], release=info["release"],
                 kind="sample" if control else "recorded",
                 origin=("Synthetic wrong-session label on a copied record" if control
                         else f'{info["platform"]}, {info["utc"]}, {info["command"]}'),
             ))
 
+        replacement_label = "Replacement only · identical event" if restart else "Replacement app only"
+        case_specs = [("01-replacement", replacement_label, None, "missing")]
+        if not restart:
+            case_specs.append(("02-reused-pid", "Same PID, wrong session", "wrong-session-control", "missing"))
+        case_specs.append(("03-right-capture", "Original retained export", "original", "present"))
         cases = []
-        for name, label, prior, expected in (
-            ("01-replacement", "Replacement app only", None, "missing"),
-            ("02-reused-pid", "Same PID, wrong session", "wrong-session-control", "missing"),
-            ("03-right-capture", "Original retained export", "original", "present"),
-        ):
+        for name, label, prior, expected in case_specs:
             sources = [manifests["replacement"]]
             if prior:
                 sources.append(manifests[prior])
@@ -316,11 +355,16 @@ def generate_review(args, target, before, after, restart=False, replay=False):
                 if replay else "Full native QNX exports from the supplied packet."
             )
             result["capture_mode"] = "restart" if restart else "reboot"
+            result["replacement_event_identical"] = restart
             if "termination" in before:
                 result["termination"] = before["termination"]
             if result["record"]:
                 if replay:
                     result["record"]["original_export_sha256"] = before["digest"]
+                    if native_lines := before.get("native_lines"):
+                        result["record"]["original_export_location"] = {
+                            "source": "before/slog2.log", "anchor_line": native_lines[0], "line": native_lines[1],
+                        }
                 else:
                     result["record"]["source"] = "before/slog2.log"
             cases.append((name, label, result))
@@ -328,26 +372,44 @@ def generate_review(args, target, before, after, restart=False, replay=False):
         output = new_output(args.output, "incident-handoff-native-report-")
         for name, _, result in cases:
             write_report(result, output / name, overview=True)
-        return write_review(output, cases)
+        if wrong_boot:
+            control_args = argparse.Namespace(output=output / "wrong-boot")
+            generate_review(control_args, *wrong_boot, replay=replay)
+        return write_review(output, cases, wrong_boot=bool(wrong_boot))
 
 
 def native_demo(args):
     with capture_input(args.capture_dir) as source:
         before, after, restart = load_pair(source)
-        return generate_review(args, args.target, before, after, restart)
+        control = getattr(args, "wrong_boot_capture", None)
+        if control is None:
+            return generate_review(args, args.target, before, after, restart)
+        if not restart:
+            raise InputError("--wrong-boot-capture accompanies a same-boot capture")
+        with capture_input(control) as earlier:
+            control_pair = load_pair(earlier)
+            if control_pair[-1]:
+                raise InputError("the wrong-boot control requires a two-boot capture")
+            return generate_review(args, args.target, before, after, restart,
+                                   wrong_boot=(args.target, *control_pair))
 
 
 def replay_demo(args):
     path = Path(__file__).resolve().parents[1] / "demo" / "replay.json"
-    target, (before, after) = load_replay(path)
-    return generate_review(args, target, before, after, replay=True)
+    capture = load_replay(path)
+    control = None
+    if capture[-1]:
+        control = load_replay(path.parent / "wrong-boot" / "replay.json")
+        if control[-1]:
+            raise InputError("the wrong-boot replay must come from two boots")
+    return generate_review(args, *capture, replay=True, wrong_boot=control)
 
 
-def write_review(output, cases):
+def write_review(output, cases, wrong_boot=False):
     from .review_page import render_review
 
     index = output / "index.html"
-    index.write_text(render_review(cases, sample=False), encoding="utf-8")
+    index.write_text(render_review(cases, sample=False, wrong_boot=wrong_boot), encoding="utf-8")
     return index
 
 
@@ -368,6 +430,7 @@ def main():
     native.add_argument("capture_dir", type=Path)
     native.add_argument("--target", required=True, help="label for the recorded target")
     native.add_argument("--output", type=Path, help="new directory for the report bundle")
+    native.add_argument("--wrong-boot-capture", type=Path, help="optional earlier two-boot capture alongside a restart")
     replay = commands.add_parser("export-replay", help="derive a shareable two-record replay from a verified packet")
     replay.add_argument("capture_dir", type=Path)
     replay.add_argument("--target", required=True)
@@ -402,8 +465,9 @@ def main():
         elif args.command == "benchmark":
             from .benchmark import benchmark
 
-            fixture = Path(__file__).resolve().parents[1] / "demo" / "replay.json"
-            target, (before, after) = load_replay(fixture)
+            directory = Path(__file__).resolve().parents[1] / "demo"
+            fixture = directory / "wrong-boot" / "replay.json"
+            target, before, after, _ = load_replay(fixture if fixture.exists() else directory / "replay.json")
             result = benchmark(target, before, after)
             if args.output:
                 write_json(args.output, result)

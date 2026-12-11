@@ -5,7 +5,7 @@ import unittest
 from argparse import Namespace
 from pathlib import Path
 
-from incident_handoff.__main__ import load_pair, native_demo
+from incident_handoff.__main__ import export_replay, generate_review, load_pair, load_replay, native_demo
 from incident_handoff.evidence import InputError
 
 
@@ -58,11 +58,43 @@ class RestartSignalTests(unittest.TestCase):
         present = json.loads((output / "03-right-capture" / "report.json").read_text())
         self.assertEqual("missing", missing["status"])
         self.assertEqual("Different instance", missing["captures"][0]["reason"])
+        self.assertTrue(missing["replacement_event_identical"])
         self.assertEqual("present", present["status"])
         self.assertEqual(4104, present["record"]["pid"])
         self.assertEqual("before/slog2.log", present["record"]["source"])
         self.assertEqual("SIGABRT", present["termination"]["signal"])
         self.assertEqual(4104, present["termination"]["pid"])
+        self.assertFalse((output / "02-reused-pid").exists())
+
+    def test_same_boot_replay_and_earlier_wrong_boot_remain_distinct(self):
+        replay_path = self.directory / "replay.json"
+        export_replay(self.packet, replay_path, "bench")
+        capture = load_replay(replay_path)
+        demo = Path(__file__).resolve().parents[1] / "demo"
+        earlier = demo / "wrong-boot" / "replay.json"
+        control = load_replay(earlier if earlier.exists() else demo / "replay.json")
+        output = self.directory / "output"
+        generate_review(Namespace(output=output), *capture, replay=True, wrong_boot=control)
+
+        present = json.loads((output / "03-right-capture" / "report.json").read_text())
+        wrong_boot = json.loads((output / "wrong-boot" / "02-reused-pid" / "report.json").read_text())
+        self.assertEqual("SIGABRT", present["termination"]["signal"])
+        self.assertEqual("present", present["status"])
+        self.assertEqual({"source": "before/slog2.log", "anchor_line": 1, "line": 2},
+                         present["record"]["original_export_location"])
+        self.assertEqual("missing", wrong_boot["status"])
+        self.assertTrue(wrong_boot["sample"])
+        self.assertNotIn("termination", wrong_boot)
+        self.assertIn('wrong-boot/index.html#case-2', (output / "index.html").read_text())
+
+    def test_signal_replay_rejects_receipt_for_replacement(self):
+        replay_path = self.directory / "replay.json"
+        export_replay(self.packet, replay_path, "bench")
+        replay = json.loads(replay_path.read_text())
+        replay["termination"]["pid"] = 5286
+        replay_path.write_text(json.dumps(replay))
+        with self.assertRaisesRegex(InputError, "original PID"):
+            load_replay(replay_path)
 
     def test_rejects_normal_exit_spoof_or_signal_for_another_pid(self):
         for receipt in (

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Evidence present · Incident Handoff</title>
+<style>
+:root{color-scheme:dark;background:#101722;color:#eaf0fa;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:930px;margin:0 auto;padding:3rem 1.25rem 4rem}
+header{border-bottom:1px solid #344358;padding-bottom:1.25rem}h1,h2,p{margin:0 0 .65rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;letter-spacing:-.045em}
+h2{font-size:1.2rem}small,.muted,dt{color:#acbad0}a{color:#a8ceff;text-underline-offset:.22em}
+a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.status{margin-top:1.4rem;padding:1.3rem 1.4rem;border:1px solid #465874;border-left:5px solid #eab970;border-radius:.6rem;background:#182435}
+.present{border-left-color:#72e1ad}.missing{border-left-color:#ff9e9e}
+.sample{margin-top:1rem;color:#f4cd88;font-weight:650}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.25rem 0}
+dl>div{background:#182435;padding:.65rem .85rem;border-radius:.35rem}
+dd{margin:0;overflow-wrap:anywhere}dt{font-size:.87rem}
+section{margin-top:1.45rem}.record{padding:1rem;background:#182435;border:1px solid #465874;border-radius:.5rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.6rem 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+ul{padding:0;list-style:none}li{padding:.7rem .8rem;border-bottom:1px solid #344358}
+footer{margin-top:1.6rem;color:#acbad0}.status p:last-child,section>p:last-child{margin-bottom:0}
+@media(max-width:560px){main{padding-top:1.6rem}dl{grid-template-columns:1fr}}
+@media print{:root{color-scheme:light;background:white;color:black}.record,.status,dl>div{background:#f1f1f1}a,small,.muted,dt,footer,.sample{color:#222}}
+</style>
+<main>
+<header><p><a href="../index.html">All cases</a></p><p class="muted">Incident Handoff</p><h1>QNX incident evidence</h1></header>
+<section class="status present" aria-labelledby="status">
+<h2 id="status">Evidence present</h2><p>One exact record matches the requested instance and event.</p><p><a href="#source-record">Inspect source record</a></p>
+</section>
+<dl><div><dt>Target</dt><dd>legion-qnx</dd></div><div><dt>Session</dt><dd>boot:6b1a48e6</dd></div><div><dt>Instance</dt><dd>original</dd></div></dl>
+<p><strong>Requested event</strong> <code>IH incident run=ih-1796886402-565269 example application failure</code> · code 0</p>
+<section aria-labelledby="proof-title">
+<h2 id="proof-title">Source record</h2>
+<div class="record" id="source-record">
+<p><strong>Instance anchor at line 1</strong></p><pre><code>1796886402.312        ih_before_565269.651287               stdout*     0  IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original</code></pre>
+<strong>before/slog2.log, incident at line 2</strong>
+<pre><code>1796886402.322        ih_before_565269.651287               stdout      0  IH incident run=ih-1796886402-565269 example application failure</code></pre>
+<p class="muted">SHA-256 of export</p>
+<code>bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1</code>
+
+</div>
+</section>
+<section aria-labelledby="review-title">
+<h2 id="review-title">Capture decisions</h2><ul><li><strong>Excluded</strong> · replacement.log.capture.json<br>Different session, instance<br><small>Recorded · QNX 8.0.0 · PID 483352 · QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525</small></li><li><strong>Matched</strong> · original.log.capture.json<br>1 exact match(es) after the instance anchor<br><small>Recorded · QNX 8.0.0 · PID 651287 · QNX 8.0.0 x86pc, 2026-12-10T07:06:43Z, slog2info -f -b ih_before_565269</small></li></ul>
+</section>
+<footer><p>Target, session and instance come from the capture owner.
+The digest checks file contents. The report covers the supplied records.</p>
+<p><a href="handoff.txt" download>Download handoff note</a> · <a href="report.json">Open JSON receipt</a></p></footer>
+</main>
+</html>

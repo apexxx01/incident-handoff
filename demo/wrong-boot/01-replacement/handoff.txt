@@ -1,0 +1,5 @@
+QNX incident handoff · Evidence missing from packet
+Target legion-qnx · Boot boot:6b1a48e6 · Instance original
+The supplied captures do not establish this incident.
+Request the retained slog2 export for boot boot:6b1a48e6 and instance original from target legion-qnx.
+Full native QNX exports from the supplied packet.

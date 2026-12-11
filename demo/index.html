@@ -181,75 +181,55 @@ td:last-child { padding-right: 0; }
 </head>
 <body><main>
 <header class="hero">
-<p class="eyebrow technical"><span>QNX 8.0 / Slog2 evidence review</span><span class="collection">Recorded on QNX 8.0 · Guest reboot</span></p>
+<p class="eyebrow technical"><span>QNX 8.0 / Slog2 evidence review</span><span class="collection">Recorded on QNX 8.0 · App restart</span></p>
 <h1>Incident Handoff</h1>
 <p class="intro">Find the QNX log from the app instance that actually failed.</p>
 </header>
 <nav class="case-tabs" aria-label="Evidence cases"><a id="tab-1" class="case-tab missing" href="#case-1">
-<span class="status-dot" aria-hidden="true"></span><span>Replacement app only
-<small class="case-outcome">Excluded</small></span></a><a id="tab-2" class="case-tab missing" href="#case-2">
-<span class="status-dot" aria-hidden="true"></span><span>Same PID, wrong session
-<small class="case-outcome">Excluded</small><small class="synthetic">Synthetic session control</small></span></a><a id="tab-3" class="case-tab present" href="#case-3">
+<span class="status-dot" aria-hidden="true"></span><span>Replacement only · identical event
+<small class="case-outcome">Excluded</small></span></a><a id="tab-2" class="case-tab present" href="#case-2">
 <span class="status-dot" aria-hidden="true"></span><span>Original retained export
 <small class="case-outcome">Original confirmed</small></span></a></nav><article class="case-panel missing" id="case-1">
 <header class="verdict"><span class="status-dot" aria-hidden="true"></span>
-<div><h2>Evidence missing from packet</h2><p>Capture excluded: different boot session, app instance.</p><p class="next-step">Request the retained slog2 export for boot <code>boot:6b1a48e6</code> and instance <code>original</code>.</p></div></header>
+<div><h2>Evidence missing from packet</h2><p>Capture excluded: different app instance.</p><p class="next-step">Request the retained slog2 export for boot <code>boot:6b1c3661</code> and instance <code>original</code>.</p></div></header>
 <div class="review-grid"><section>
 <h3 class="section-title">Identity comparison</h3>
 <table>
 <thead><tr><th scope="col" class="field">Field</th><th scope="col">Incident request</th>
 <th scope="col">Compared capture</th></tr></thead>
-<tbody><tr><th scope="row">Target</th><td><code>legion-qnx</code></td><td class=""><code>legion-qnx</code></td></tr><tr><th scope="row">Boot session</th><td><code>boot:6b1a48e6</code></td><td class="different"><code>boot:6b1a4fc7</code><span class="difference-label">Differs</span></td></tr><tr><th scope="row">App instance</th><td><code>original</code></td><td class="different"><code>replacement</code><span class="difference-label">Differs</span></td></tr><tr><th scope="row">Process ID</th><td><code>651287</code></td><td><code>483352</code></td></tr></tbody>
+<tbody><tr><th scope="row">Target</th><td><code>legion-qnx</code></td><td class=""><code>legion-qnx</code></td></tr><tr><th scope="row">Boot session</th><td><code>boot:6b1c3661</code></td><td class=""><code>boot:6b1c3661</code></td></tr><tr><th scope="row">App instance</th><td><code>original</code></td><td class="different"><code>replacement</code><span class="difference-label">Differs</span></td></tr><tr><th scope="row">Process ID</th><td><code>692247</code></td><td><code>847894</code></td></tr></tbody>
 </table><p class="pid-note">The original PID comes from the retained capture.</p>
 </section><section>
 <h3 class="section-title">Source evidence</h3>
+<p class="source-note">The replacement logged this identical diagnostic and code on the same boot.</p>
 <div class="source-request"><p class="source-label">Requested event
-<span>Code 0</span></p><code>IH incident run=ih-1796886402-565269 example application failure</code></div>
+<span>Code 0</span></p><code>IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT</code></div>
 <p class="source-empty">No matching source line in this packet.</p>
 </section></div>
-<footer class="panel-footer"><details><summary>QNX 8.0.0 · <code>replacement.log</code> · 1 capture decision</summary><ul><li><strong>Excluded</strong> · <code>replacement.log.capture.json</code><br>Different session, instance<br>QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525</li></ul></details>
+<footer class="panel-footer"><details><summary>QNX 8.0.0 · <code>replacement.log</code> · 1 capture decision</summary><ul><li><strong>Excluded</strong> · <code>replacement.log.capture.json</code><br>Different instance<br>QNX 8.0.0 x86pc, 2026-12-11T17:54:31Z, slog2info -f -b ih_after_593941</li></ul></details>
 <div class="receipts"><a href="01-replacement/handoff.txt" download>Handoff note</a>
 <a href="01-replacement/index.html">Full receipt</a>
 <a href="01-replacement/report.json">JSON receipt</a></div></footer>
-</article><article class="case-panel missing" id="case-2">
+</article><article class="case-panel present" id="case-2">
 <header class="verdict"><span class="status-dot" aria-hidden="true"></span>
-<div><h2>Evidence missing from packet</h2><p>Capture excluded: different boot session.</p><p class="next-step">Request the retained slog2 export for boot <code>boot:6b1a48e6</code> and instance <code>original</code>.</p></div></header>
+<div><h2>Evidence present</h2><p>The original boot, instance and event match.</p><p class="next-step"><a href="03-right-capture/index.html#source-record">Open source <code>before/slog2.log:4</code></a></p></div></header>
 <div class="review-grid"><section>
 <h3 class="section-title">Identity comparison</h3>
 <table>
 <thead><tr><th scope="col" class="field">Field</th><th scope="col">Incident request</th>
 <th scope="col">Compared capture</th></tr></thead>
-<tbody><tr><th scope="row">Target</th><td><code>legion-qnx</code></td><td class=""><code>legion-qnx</code></td></tr><tr><th scope="row">Boot session</th><td><code>boot:6b1a48e6</code></td><td class="different"><code>boot:6b1a4fc7</code><span class="difference-label">Differs</span></td></tr><tr><th scope="row">App instance</th><td><code>original</code></td><td class=""><code>original</code></td></tr><tr><th scope="row">Process ID</th><td><code>651287</code></td><td><code>651287</code></td></tr></tbody>
-</table><p class="pid-note">The PID matches the original. The boot session differs.</p>
-</section><section>
-<h3 class="section-title">Source evidence</h3>
-<div class="source-request"><p class="source-label">Requested event
-<span>Code 0</span></p><code>IH incident run=ih-1796886402-565269 example application failure</code></div>
-<p class="source-empty">No matching source line in this packet.</p>
-</section></div>
-<footer class="panel-footer"><details><summary>QNX 8.0.0 · <code>wrong-session-control.log</code> · 2 capture decisions</summary><ul><li><strong>Excluded</strong> · <code>replacement.log.capture.json</code><br>Different session, instance<br>QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525</li><li><strong>Excluded</strong> · <code>wrong-session-control.log.capture.json</code><br>Different session<br>Synthetic wrong-session label on a copied record</li></ul></details>
-<div class="receipts"><a href="02-reused-pid/handoff.txt" download>Handoff note</a>
-<a href="02-reused-pid/index.html">Full receipt</a>
-<a href="02-reused-pid/report.json">JSON receipt</a></div></footer>
-</article><article class="case-panel present" id="case-3">
-<header class="verdict"><span class="status-dot" aria-hidden="true"></span>
-<div><h2>Evidence present</h2><p>The original boot, instance and event match.</p><p class="next-step"><a href="03-right-capture/index.html#source-record">Open source <code>before/slog2.log:2</code></a></p></div></header>
-<div class="review-grid"><section>
-<h3 class="section-title">Identity comparison</h3>
-<table>
-<thead><tr><th scope="col" class="field">Field</th><th scope="col">Incident request</th>
-<th scope="col">Compared capture</th></tr></thead>
-<tbody><tr><th scope="row">Target</th><td><code>legion-qnx</code></td><td class=""><code>legion-qnx</code></td></tr><tr><th scope="row">Boot session</th><td><code>boot:6b1a48e6</code></td><td class=""><code>boot:6b1a48e6</code></td></tr><tr><th scope="row">App instance</th><td><code>original</code></td><td class=""><code>original</code></td></tr><tr><th scope="row">Process ID</th><td><code>651287</code></td><td><code>651287</code></td></tr></tbody>
+<tbody><tr><th scope="row">Target</th><td><code>legion-qnx</code></td><td class=""><code>legion-qnx</code></td></tr><tr><th scope="row">Boot session</th><td><code>boot:6b1c3661</code></td><td class=""><code>boot:6b1c3661</code></td></tr><tr><th scope="row">App instance</th><td><code>original</code></td><td class=""><code>original</code></td></tr><tr><th scope="row">Process ID</th><td><code>692247</code></td><td><code>692247</code></td></tr></tbody>
 </table><p class="pid-note">The original PID comes from the retained capture.</p>
 </section><section>
 <h3 class="section-title">Source evidence</h3>
+<p class="source-note">Controlled termination recorded by <code>waitpid</code>. PID <code>692247</code> ended on <code>SIGABRT</code>.</p>
 
-<div class="log-block"><p class="source-label">Instance anchor <span class="technical">before/slog2.log:1</span></p><pre><code>1796886402.312        ih_before_565269.651287               stdout*     0  IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original</code></pre></div>
+<div class="log-block"><p class="source-label">Instance anchor <span class="technical">before/slog2.log:3</span></p><pre><code>1797011671.130        ih_before_593941.692247               stdout*     0  IH start run=ih-1797011671-593941 boot=boot:6b1c3661 instance=original</code></pre></div>
 <div class="log-block log-event"><p class="source-label">Incident event
-<span class="technical">before/slog2.log:2</span></p>
-<pre><code>1796886402.322        ih_before_565269.651287               stdout      0  IH incident run=ih-1796886402-565269 example application failure</code></pre></div>
+<span class="technical">before/slog2.log:4</span></p>
+<pre><code>1797011671.130        ih_before_593941.692247               stdout      0  IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT</code></pre></div>
 </section></div>
-<footer class="panel-footer"><details><summary>QNX 8.0.0 · <code>original.log</code> · 2 capture decisions</summary><ul><li><strong>Excluded</strong> · <code>replacement.log.capture.json</code><br>Different session, instance<br>QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525</li><li><strong>Matched</strong> · <code>original.log.capture.json</code><br>1 exact match(es) after the instance anchor<br>QNX 8.0.0 x86pc, 2026-12-10T07:06:43Z, slog2info -f -b ih_before_565269</li></ul></details>
+<footer class="panel-footer"><details><summary>QNX 8.0.0 · <code>original.log</code> · 2 capture decisions</summary><ul><li><strong>Excluded</strong> · <code>replacement.log.capture.json</code><br>Different instance<br>QNX 8.0.0 x86pc, 2026-12-11T17:54:31Z, slog2info -f -b ih_after_593941</li><li><strong>Matched</strong> · <code>original.log.capture.json</code><br>1 exact match(es) after the instance anchor<br>QNX 8.0.0 x86pc, 2026-12-11T17:54:31Z, slog2info -f -l /dev/shmem/slogger2/ih_before_593941.692247</li></ul></details>
 <div class="receipts"><a href="03-right-capture/handoff.txt" download>Handoff note</a>
 <a href="03-right-capture/index.html">Full receipt</a>
 <a href="03-right-capture/report.json">JSON receipt</a></div></footer>
@@ -309,6 +289,7 @@ tabs.forEach((tab, index) => {
 window.addEventListener('hashchange', () => selectCase(caseFromLocation()));
 selectCase(caseFromLocation());
 </script>
+<p class="closing"><a href="wrong-boot/index.html#case-2">Try the earlier two-boot control</a>. That capture includes a labelled synthetic same-PID comparison.</p>
 <p class="closing">The verdict covers the captures supplied in this packet.</p>
 </main></body>
 </html>

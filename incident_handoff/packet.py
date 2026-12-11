@@ -52,6 +52,8 @@ def unpack_capture(archive, directory):
 
 @contextmanager
 def capture_input(path):
+    if not path.exists():
+        raise InputError(f"{path}: capture archive or directory not found")
     if path.is_dir():
         yield path
         return

@@ -324,10 +324,15 @@ def _source_evidence(report):
                                 f'<code>{_html(termination["method"])}</code>. PID '
                                 f'<code>{_html(termination["pid"])}</code> ended on '
                                 f'<code>{_html(termination["signal"])}</code>.</p>')
+        native_location = ""
+        if original := record.get("original_export_location"):
+            native_location = (f'<p class="source-note">Native receipt locator '
+                               f'<code>{_html(original["source"])}:{_html(original["line"])}</code></p>')
         source_title = 'Replayed source evidence' if record.get('original_export_sha256') else 'Source evidence'
         return f'''<section>
 <h3 class="section-title">{source_title}</h3>
 {termination_note}
+{native_location}
 {anchor}
 <div class="log-block log-event"><p class="source-label">Incident event
 <span class="technical">{source}:{_html(record['line'])}</span></p>
@@ -336,8 +341,11 @@ def _source_evidence(report):
 
     source_status = ("No matching source line in this packet." if report["status"] == "missing"
                      else "No source line selected.")
+    same_event = ('<p class="source-note">The replacement logged this identical diagnostic and code on the same boot.</p>'
+                  if report.get("replacement_event_identical") else "")
     return f'''<section>
 <h3 class="section-title">Source evidence</h3>
+{same_event}
 <div class="source-request"><p class="source-label">Requested event
 <span>Code {_html(report['code'])}</span></p><code>{_html(report['event'])}</code></div>
 <p class="source-empty">{source_status}</p>
@@ -382,7 +390,7 @@ def _case_summary(report, selected, case_path):
     return "Source missing", _html(report["reason"]), recover
 
 
-def render_review(cases, sample=False):
+def render_review(cases, sample=False, wrong_boot=False):
     """Render an offline case switcher using the CLI's evidence decisions."""
     cases = list(cases)
     originals = {
@@ -429,6 +437,8 @@ def render_review(cases, sample=False):
         collection = f'<span class="collection">{provenance}{f" · {mode}" if mode else ""}</span>'
     closing = ('The replay receipt lists the SHA-256 of the normalized records and the original export separately.'
                if replay else 'The verdict covers the captures supplied in this packet.')
+    companion = ('<p class="closing"><a href="wrong-boot/index.html#case-2">Try the earlier two-boot control</a>. '
+                 'That capture includes a labelled synthetic same-PID comparison.</p>' if wrong_boot else "")
     script_hash = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode('ascii')
     switcher = (f'<nav class="case-tabs" aria-label="Evidence cases">{"".join(tabs)}</nav>'
                 f'{"".join(panels)}<script>{SCRIPT}</script>' if tabs else '<p>No cases to review.</p>')
@@ -449,6 +459,7 @@ def render_review(cases, sample=False):
 <p class="intro">Find the QNX log from the app instance that actually failed.</p>
 </header>
 {switcher}
+{companion}
 <p class="closing">{closing}</p>
 </main></body>
 </html>

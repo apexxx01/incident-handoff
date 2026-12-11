@@ -4,10 +4,10 @@
   "reason": "One exact record matches the requested instance and event.",
   "identity": {
     "target": "legion-qnx",
-    "session": "boot:6b1a48e6",
+    "session": "boot:6b1c3661",
     "instance": "original"
   },
-  "event": "IH incident run=ih-1796886402-565269 example application failure",
+  "event": "IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT",
   "code": 0,
   "sample": false,
   "recorded": true,
@@ -17,35 +17,35 @@
       "capture": "replacement.log.capture.json",
       "identity": {
         "target": "legion-qnx",
-        "session": "boot:6b1a4fc7",
+        "session": "boot:6b1c3661",
         "instance": "replacement"
       },
       "kind": "recorded",
       "release": "8.0.0",
-      "origin": "QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525",
+      "origin": "QNX 8.0.0 x86pc, 2026-12-11T17:54:31Z, slog2info -f -b ih_after_593941",
       "source": "replacement.log",
-      "sha256": "628379e7a5b68ceab14643a26c1c56a4744ac2200214c09507bb40fae679a61b",
+      "sha256": "299926749d197de45abd1a24f701911516f4c2b388c5ff63000cbc384c122d57",
       "anchor_line": 1,
-      "pid": 483352,
-      "buffer_set": "ih_after_405525.483352",
+      "pid": 847894,
+      "buffer_set": "ih_after_593941.847894",
       "decision": "excluded",
-      "reason": "Different session, instance"
+      "reason": "Different instance"
     },
     {
       "capture": "original.log.capture.json",
       "identity": {
         "target": "legion-qnx",
-        "session": "boot:6b1a48e6",
+        "session": "boot:6b1c3661",
         "instance": "original"
       },
       "kind": "recorded",
       "release": "8.0.0",
-      "origin": "QNX 8.0.0 x86pc, 2026-12-10T07:06:43Z, slog2info -f -b ih_before_565269",
+      "origin": "QNX 8.0.0 x86pc, 2026-12-11T17:54:31Z, slog2info -f -l /dev/shmem/slogger2/ih_before_593941.692247",
       "source": "original.log",
-      "sha256": "bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1",
-      "anchor_line": 1,
-      "pid": 651287,
-      "buffer_set": "ih_before_565269.651287",
+      "sha256": "fd094cb7069b8c850c882948faa7510bd7f200c7c711f99c1c25c9d6a6248736",
+      "anchor_line": 3,
+      "pid": 692247,
+      "buffer_set": "ih_before_593941.692247",
       "decision": "matched",
       "reason": "1 exact match(es) after the instance anchor"
     }
@@ -53,17 +53,26 @@
   "record": {
     "capture": "original.log.capture.json",
     "source": "before/slog2.log",
-    "sha256": "bbed18712fde194c97305fb2555e371593d6fc9b2b281f68a4c5189dc23cf2f1",
-    "line": 2,
-    "anchor_line": 1,
-    "anchor_raw": "1796886402.312        ih_before_565269.651287               stdout*     0  IH start run=ih-1796886402-565269 boot=boot:6b1a48e6 instance=original",
-    "timestamp": "1796886402.322",
-    "pid": 651287,
+    "sha256": "fd094cb7069b8c850c882948faa7510bd7f200c7c711f99c1c25c9d6a6248736",
+    "line": 4,
+    "anchor_line": 3,
+    "anchor_raw": "1797011671.130        ih_before_593941.692247               stdout*     0  IH start run=ih-1797011671-593941 boot=boot:6b1c3661 instance=original",
+    "timestamp": "1797011671.130",
+    "pid": 692247,
     "buffer": "stdout",
-    "buffer_set": "ih_before_565269.651287",
+    "buffer_set": "ih_before_593941.692247",
     "oldest_present": false,
-    "raw": "1796886402.322        ih_before_565269.651287               stdout      0  IH incident run=ih-1796886402-565269 example application failure"
+    "raw": "1797011671.130        ih_before_593941.692247               stdout      0  IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT"
   },
   "provenance": "Full native QNX exports from the supplied packet.",
-  "capture_mode": "reboot"
+  "capture_mode": "restart",
+  "replacement_event_identical": true,
+  "termination": {
+    "source": "termination.txt",
+    "method": "waitpid",
+    "pid": 692247,
+    "kind": "signal",
+    "signal": "SIGABRT",
+    "controlled": true
+  }
 }

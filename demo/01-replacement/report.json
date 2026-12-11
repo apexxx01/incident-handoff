@@ -4,10 +4,10 @@
   "reason": "The supplied captures do not establish this incident.",
   "identity": {
     "target": "legion-qnx",
-    "session": "boot:6b1a48e6",
+    "session": "boot:6b1c3661",
     "instance": "original"
   },
-  "event": "IH incident run=ih-1796886402-565269 example application failure",
+  "event": "IH incident run=ih-1797011671-593941 service configuration open failed: ENOENT",
   "code": 0,
   "sample": false,
   "recorded": true,
@@ -17,22 +17,31 @@
       "capture": "replacement.log.capture.json",
       "identity": {
         "target": "legion-qnx",
-        "session": "boot:6b1a4fc7",
+        "session": "boot:6b1c3661",
         "instance": "replacement"
       },
       "kind": "recorded",
       "release": "8.0.0",
-      "origin": "QNX 8.0.0 x86pc, 2026-12-10T07:09:37Z, slog2info -f -b ih_after_405525",
+      "origin": "QNX 8.0.0 x86pc, 2026-12-11T17:54:31Z, slog2info -f -b ih_after_593941",
       "source": "replacement.log",
-      "sha256": "628379e7a5b68ceab14643a26c1c56a4744ac2200214c09507bb40fae679a61b",
+      "sha256": "299926749d197de45abd1a24f701911516f4c2b388c5ff63000cbc384c122d57",
       "anchor_line": 1,
-      "pid": 483352,
-      "buffer_set": "ih_after_405525.483352",
+      "pid": 847894,
+      "buffer_set": "ih_after_593941.847894",
       "decision": "excluded",
-      "reason": "Different session, instance"
+      "reason": "Different instance"
     }
   ],
   "record": null,
   "provenance": "Full native QNX exports from the supplied packet.",
-  "capture_mode": "reboot"
+  "capture_mode": "restart",
+  "replacement_event_identical": true,
+  "termination": {
+    "source": "termination.txt",
+    "method": "waitpid",
+    "pid": 692247,
+    "kind": "signal",
+    "signal": "SIGABRT",
+    "controlled": true
+  }
 }
