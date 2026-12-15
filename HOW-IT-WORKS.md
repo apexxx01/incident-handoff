@@ -1,6 +1,6 @@
 # How Incident Handoff works
 
-Nina takes over an incident after a service restarts. The replacement can emit the identical diagnostic on the same boot. An older capture can also contain the same PID on a different boot. Incident Handoff checks the target, boot, process, instance and event before citing a source line and writes its decision into the receipt.
+An on-call engineer takes over an incident after a service restarts. The replacement can emit the identical diagnostic on the same boot. An older capture can also contain the same PID on a different boot. Incident Handoff checks the target, boot, process, instance and event before citing a source line and writes its decision into the receipt.
 
 | Stage | Check | Evidence |
 |---|---|---|

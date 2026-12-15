@@ -42,11 +42,11 @@
 
 ## The full story
 
-**The service is back. Nina still has to prove which instance failed.** On QNX, a replacement can log the identical fault on the same boot. Incident Handoff links the failed instance’s retained record and gives Nina a short handoff note with the boot ID, PID and source digest for the ticket.
+**The service is back. The on-call engineer still has to prove which instance failed.** On QNX, a replacement can log the identical fault on the same boot. Incident Handoff links the failed instance’s retained record and gives the engineer a short handoff note with the boot ID, PID and source digest for the ticket.
 
 Clone or download the source, then run `python3 -m incident_handoff demo` from the project directory and open the path it prints. It needs no QNX installation. Try **Replacement only · identical event**, then **Original retained export**. To view the prebuilt native walkthrough, open `demo/index.html` in a browser.
 
-In a shift handoff, a ticket with only a PID can send Nina through hours of exports from several boots. The next engineer can repeat the search if the ticket cites only a log filename. With Incident Handoff, the ticket can carry the verified boot, PID, exact line and digest. If the original export is missing, the report tells Nina which boot and instance to recover before escalating. This is an example workflow. The fixture benchmark measures attribution decisions.
+In a shift handoff, a ticket with only a PID can send the next engineer through hours of exports from several boots. The next engineer can repeat the search if the ticket cites only a log filename. With Incident Handoff, the ticket can carry the verified boot, PID, exact line and digest. If the original export is missing, the report tells the engineer which boot and instance to recover before escalating. This is an example workflow. The fixture benchmark measures attribution decisions.
 
 ## Same-boot crash evidence from the Legion
 
