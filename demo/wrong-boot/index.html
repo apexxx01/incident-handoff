@@ -7,191 +7,172 @@
 <title>Incident Handoff · QNX Evidence Review</title>
 <style>
 :root {
-  color-scheme: dark;
-  --background: #101722;
-  --surface: #182435;
-  --panel: #141e2c;
-  --line: #344358;
-  --text: #eaf0fa;
-  --muted: #acbad0;
-  --link: #a8ceff;
-  --red: #ff9e9e;
-  --green: #72e1ad;
-  --amber: #f4cd88;
-  background: var(--background);
-  color: var(--text);
-  font: 16px/1.5 system-ui, sans-serif;
+  color-scheme: light;
+  --page: #eaf0ee;
+  --panel: #fcfdfb;
+  --line: #ccd7d3;
+  --ink: #142422;
+  --muted: #4a6059;
+  --night: #122622;
+  --link: #0b5a48;
+  --red: #9a332b;
+  --green: #116445;
+  --amber: #744909;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.45 system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-main { max-width: 77rem; margin: auto; padding: 2.4rem clamp(1rem, 4vw, 3rem) 2rem; }
-h1, h2, h3, p, pre { margin: 0; }
+body, h1, h2, h3, p, pre { margin: 0; }
 code, .technical { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-code { overflow-wrap: anywhere; }
-a { color: var(--link); text-underline-offset: .22em; }
+code, a { overflow-wrap: anywhere; }
+a { color: var(--link); text-underline-offset: .2em; }
 a:focus-visible, summary:focus-visible, [role="tabpanel"]:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 4px;
+  outline: 2px solid #22796b;
+  outline-offset: 3px;
 }
 [hidden] { display: none !important; }
-.hero { border-top: 2px solid var(--line); padding-top: 1.6rem; }
-.eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem 1rem;
-  color: var(--link);
-  font-size: .73rem;
-  font-weight: 680;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+.shell { width: min(92rem, 100%); margin: auto; padding-inline: clamp(1rem, 4vw, 4rem); }
+.masthead { background: var(--night); color: #eef6f2; }
+.masthead-inner { display: flex; min-height: 4.3rem; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding-block: .7rem; }
+.brand { display: flex; align-items: center; gap: .72rem; font-size: 1rem; font-weight: 680; letter-spacing: -.02em; }
+.mark {
+  display: grid; place-items: center; width: 1.85rem; height: 1.85rem;
+  border-radius: .38rem; background: #c6f3dd;
 }
-.collection { color: var(--muted); }
-.synthetic { color: var(--amber); }
-h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: 1.03; letter-spacing: -.062em; margin: .65rem 0 .65rem; }
-.intro { color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
-.case-tabs { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: .55rem; margin: 1.7rem 0 .9rem; }
+.mark::before {
+  content: ""; width: .72rem; height: .66rem;
+  border-top: 2px solid var(--night); border-bottom: 2px solid var(--night);
+  background: linear-gradient(var(--night), var(--night)) left center / .48rem 2px no-repeat;
+}
+.collection { color: #c3ddd1; font-size: .76rem; }
+.collection.synthetic { color: #ffd88f; }
+.hero { padding: clamp(1.45rem, 4vw, 2.8rem) 0 1.65rem; }
+.eyebrow { color: var(--link); font-size: .75rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: .4rem 0; font-size: clamp(2rem, 5.2vw, 3.65rem); line-height: 1.04; letter-spacing: -.065em; }
+.intro { color: var(--muted); font-size: clamp(.92rem, 1.4vw, 1.06rem); }
+.workspace { display: grid; grid-template-columns: minmax(11.5rem, 17%) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.rail, .cases { min-width: 0; }
+.rail h2 { margin: 0 0 .55rem; color: var(--muted); font-size: .73rem; letter-spacing: .075em; text-transform: uppercase; }
+.case-tabs { display: grid; gap: .48rem; }
 .case-tab {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  min-width: 0;
-  min-height: 3.7rem;
-  padding: .65rem .85rem;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: var(--panel);
-  color: var(--text);
-  font-size: .88rem;
-  font-weight: 660;
-  line-height: 1.28;
-  text-decoration: none;
+  display: flex; align-items: flex-start; gap: .58rem; min-width: 0;
+  padding: .72rem .68rem; border: 1px solid transparent; border-radius: .45rem;
+  color: var(--ink); font-size: .86rem; font-weight: 630; line-height: 1.26; text-decoration: none;
 }
-.case-tab:hover { border-color: var(--link); }
-.case-tab[aria-selected="true"] { background: var(--surface); border-color: var(--link); }
-.case-tab small { display: block; margin-top: .17rem; font-size: .72rem; font-weight: 550; }
+.case-tab:hover { background: #e0ebe5; }
+.case-tab[aria-selected="true"] { background: var(--panel); border-color: #9fb8ab; box-shadow: 0 1px 2px #14242214; }
+.case-tab small { display: block; margin-top: .24rem; font-size: .72rem; font-weight: 620; }
 .case-outcome { color: var(--verdict); }
-.case-panel {
-  overflow: hidden;
-  margin-bottom: 1rem;
-  border: 1px solid var(--line);
-  border-radius: .65rem;
-  background: var(--panel);
-}
-.missing { --verdict: var(--red); }
-.present { --verdict: var(--green); }
-.unresolved { --verdict: var(--amber); }
-.status-dot {
-  flex: 0 0 auto;
-  width: .58rem;
-  height: .58rem;
-  border: 2px solid var(--verdict);
-  border-radius: 50%;
-}
+.synthetic { color: var(--amber); }
+.companion { border-top: 1px solid #c6d4ce; margin: 1.1rem 0 0; padding: .9rem .18rem; color: var(--muted); font-size: .79rem; }
+.companion a { display: inline-block; margin-bottom: .25rem; font-weight: 680; }
+.case-panel { border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); overflow: hidden; box-shadow: 0 8px 30px #213d3210; }
+.missing { --verdict: var(--red); --accent: #ffa99d; --tint: #fff1eb; }
+.present { --verdict: var(--green); --accent: #9cf1c9; --tint: #e4f5ec; }
+.unresolved { --verdict: var(--amber); --accent: #ffdc91; --tint: #fff3d6; }
+.status-dot { flex: 0 0 auto; width: .55rem; height: .55rem; margin-top: .23rem; border: 2px solid var(--verdict); border-radius: 50%; }
 .present .status-dot { background: var(--verdict); }
 .verdict {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-  padding: .8rem 1.1rem;
-  border-left: .24rem solid var(--verdict);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  display: flex; align-items: flex-start; gap: .85rem; padding: 1.2rem clamp(.9rem, 2.1vw, 1.6rem);
+  border-left: .24rem solid var(--accent); color: #f8fcfa; background: var(--night);
 }
-.verdict p { color: var(--muted); font-size: .87rem; }
-.verdict h2 { color: var(--verdict); font-size: clamp(1.12rem, 2.5vw, 1.4rem); letter-spacing: -.02em; }
-.verdict .next-step { margin-top: .28rem; color: var(--text); }
-.verdict .next-step a { font-weight: 650; }
-.review-grid { display: grid; grid-template-columns: 1fr 1fr; }
-.review-grid > section { min-width: 0; padding: 1rem 1.1rem; }
-.review-grid > section + section { border-left: 1px solid var(--line); }
-.section-title { margin-bottom: .55rem; font-size: 1rem; letter-spacing: -.01em; }
-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .85rem; }
-th, td { padding: .53rem .38rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.verdict .status-dot { width: .65rem; height: .65rem; margin-top: .52rem; border-color: var(--accent); }
+.present .verdict .status-dot { background: var(--accent); }
+.verdict h2 { font-size: clamp(1.38rem, 2.35vw, 2rem); line-height: 1.15; letter-spacing: -.035em; }
+.verdict p { margin-top: .36rem; color: #d0e0d9; font-size: .9rem; }
+.verdict .next-step { margin-top: .48rem; }
+.verdict .next-step a {
+  display: inline-block; padding: .42rem .62rem; color: #0d3528; background: var(--accent);
+  border-radius: .28rem; font-size: .83rem; font-weight: 680; text-decoration: none;
+}
+.verdict .next-step a:hover { background: #d5f9e7; }
+.verdict .next-step a:focus-visible { outline-color: #e0fff1; }
+.review-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.review-grid > section { min-width: 0; padding: 1.15rem clamp(.9rem, 2.1vw, 1.55rem); }
+.review-grid > section + section { border-left: 1px solid var(--line); background: #f2f7f3; }
+.section-title { margin-bottom: .55rem; font-size: 1.05rem; letter-spacing: -.02em; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .83rem; }
+th, td { padding: .6rem .35rem; border-bottom: 1px solid #dce4df; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 tr:last-child > * { border-bottom: 0; }
-thead th { color: var(--muted); font-size: .73rem; font-weight: 650; }
-thead .field { width: 27%; }
-tbody th { color: var(--muted); font-size: .82rem; font-weight: 550; }
+thead th { color: var(--muted); font-size: .72rem; font-weight: 660; }
+thead .field { width: 26%; }
+tbody th { color: var(--muted); font-size: .8rem; font-weight: 580; }
 th:first-child { padding-left: 0; }
 td:last-child { padding-right: 0; }
-.different code { color: var(--red); font-weight: 660; }
-.difference-label { display: block; color: var(--red); font-size: .72rem; }
-.pid-note { margin-top: .45rem; color: var(--muted); font-size: .78rem; }
-.source-empty, .source-note { color: var(--muted); font-size: .86rem; }
-.source-request, .log-block, .source-empty {
-  padding: .6rem .7rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  background: var(--background);
+.different { background: var(--tint); }
+.different code, .difference-label { color: var(--red); }
+.different code { font-weight: 710; }
+.difference-label { display: block; font-size: .7rem; }
+.pid-note, .source-empty, .source-note { color: var(--muted); font-size: .82rem; }
+.pid-note, .source-empty { margin-top: .45rem; }
+.source-note { margin-bottom: .55rem; }
+.source-request, .log-block {
+  padding: .65rem .72rem; border: 1px solid #314842; border-radius: .38rem;
+  color: #ecf6f1; background: #132722;
 }
-.source-request { margin-bottom: .5rem; }
-.source-request > code, .log-block pre { display: block; font-size: .76rem; }
+.source-request > code, .log-block pre { display: block; font-size: .77rem; }
 .source-label {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: .55rem;
-  margin-bottom: .25rem;
-  color: var(--muted);
-  font-size: .75rem;
-  font-weight: 670;
+  display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline;
+  column-gap: .55rem; margin-bottom: .28rem; color: #bad4c9; font-size: .75rem; font-weight: 650;
 }
-.source-label span { color: var(--link); }
-.log-block + .log-block { margin-top: .4rem; }
-.log-event { border-left: 3px solid var(--green); }
+.source-label span { color: #baf5df; }
+.log-block + .log-block { margin-top: .48rem; }
+.log-event { border-left: 3px solid #98e8bf; }
 .log-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.source-note { margin-bottom: .4rem; }
 .panel-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .55rem 1rem;
-  border-top: 1px solid var(--line);
-  padding: .7rem 1.1rem;
-  color: var(--muted);
-  font-size: .81rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .6rem 1rem; border-top: 1px solid var(--line); padding: .73rem clamp(.9rem, 2.1vw, 1.55rem);
+  color: var(--muted); font-size: .81rem;
 }
 .panel-footer summary { width: fit-content; cursor: pointer; }
-.panel-footer details { flex: 1 0 55%; }
+.panel-footer details { flex: 1 1 15rem; }
 .panel-footer ul { margin: .55rem 0 0; padding-left: 1.25rem; overflow-wrap: anywhere; }
 .panel-footer li + li { margin-top: .45rem; }
-.panel-footer strong { color: var(--text); }
-.receipts { display: flex; gap: 1rem; flex-wrap: wrap; }
-.closing { color: var(--muted); font-size: .79rem; }
-@media (max-width: 740px) {
+.panel-footer strong { color: var(--ink); }
+.receipts { display: flex; gap: .65rem; flex-wrap: wrap; }
+.receipts a { padding: .2rem .42rem; font-weight: 630; }
+.closing { margin: .65rem 0 1.6rem; color: var(--muted); font-size: .76rem; }
+@media (max-width: 920px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .case-tabs { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .companion { border: 0; margin: .48rem 0 0; padding: .35rem 0; }
+}
+@media (max-width: 635px) {
   .review-grid { grid-template-columns: 1fr; }
   .review-grid > section + section { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 480px) {
-  main { padding-top: 1rem; }
-  .case-tabs { grid-auto-flow: row; margin-top: 1.1rem; gap: .35rem; }
-  .case-tab { min-height: 2.8rem; }
-  .review-grid > section, .panel-footer { padding-right: .8rem; padding-left: .8rem; }
+  .case-tabs { grid-auto-flow: row; gap: .18rem; }
+  .case-tab { padding-block: .55rem; }
 }
 @media print {
-  :root { color-scheme: light; --background: white; --surface: #f3f5f8; --panel: white;
-    --text: black; --muted: #333; --link: #173a6a; --red: #8c2020; --green: #07542e; --amber: #664300; }
-  main { padding: 0; }
-  .case-tabs { display: none; }
+  :root { --page: white; --panel: white; --night: #ebf1ee; --ink: #121b17; --muted: #26392f; }
+  .masthead, .collection, .verdict, .verdict p { color: #183127; }
+  .shell { padding-inline: 0; }
+  .rail { display: none; }
+  .workspace { display: block; }
 }
 </style>
 </head>
-<body><main>
+<body>
+<header class="masthead"><div class="shell masthead-inner">
+<p class="brand"><span class="mark" aria-hidden="true"></span>Incident Handoff</p>
+<span class="collection">Recorded on QNX 8.0 · Guest reboot</span>
+</div></header>
+<main class="shell">
 <header class="hero">
-<p class="eyebrow technical"><span>QNX 8.0 / Slog2 evidence review</span><span class="collection">Recorded on QNX 8.0 · Guest reboot</span></p>
-<h1>Incident Handoff</h1>
-<p class="intro">Find the QNX log from the app instance that actually failed.</p>
+<p class="eyebrow technical">QNX 8.0 / Slog2 evidence review</p>
+<h1>Trace the original incident.</h1>
+<p class="intro">Compare capture identities and find the original app’s retained log.</p>
 </header>
-<nav class="case-tabs" aria-label="Evidence cases"><a id="tab-1" class="case-tab missing" href="#case-1">
+<div class="workspace"><aside class="rail"><h2>Evidence cases</h2><nav class="case-tabs" aria-label="Evidence cases"><a id="tab-1" class="case-tab missing" href="#case-1">
 <span class="status-dot" aria-hidden="true"></span><span>Replacement app only
 <small class="case-outcome">Excluded</small></span></a><a id="tab-2" class="case-tab missing" href="#case-2">
 <span class="status-dot" aria-hidden="true"></span><span>Same PID, wrong session
 <small class="case-outcome">Excluded</small><small class="synthetic">Synthetic session control</small></span></a><a id="tab-3" class="case-tab present" href="#case-3">
 <span class="status-dot" aria-hidden="true"></span><span>Original retained export
-<small class="case-outcome">Original confirmed</small></span></a></nav><article class="case-panel missing" id="case-1">
+<small class="case-outcome">Original confirmed</small></span></a></nav></aside><div class="cases"><article class="case-panel missing" id="case-1">
 <header class="verdict"><span class="status-dot" aria-hidden="true"></span>
 <div><h2>Evidence missing from packet</h2><p>Capture excluded: different boot session, app instance.</p><p class="next-step">Request the retained slog2 export for boot <code>boot:6b1a48e6</code> and instance <code>original</code>.</p></div></header>
 <div class="review-grid"><section>
@@ -256,7 +237,7 @@ td:last-child { padding-right: 0; }
 <div class="receipts"><a href="03-right-capture/handoff.txt" download>Handoff note</a>
 <a href="03-right-capture/index.html">Full receipt</a>
 <a href="03-right-capture/report.json">JSON receipt</a></div></footer>
-</article><script>
+</article><p class="closing">The verdict covers the captures supplied in this packet.</p></div></div><script>
 const navigation = document.querySelector('.case-tabs');
 const tabs = [...navigation.querySelectorAll('.case-tab')];
 const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
@@ -312,7 +293,5 @@ tabs.forEach((tab, index) => {
 window.addEventListener('hashchange', () => selectCase(caseFromLocation()));
 selectCase(caseFromLocation());
 </script>
-
-<p class="closing">The verdict covers the captures supplied in this packet.</p>
 </main></body>
 </html>

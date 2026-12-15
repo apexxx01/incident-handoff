@@ -5,25 +5,50 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>Evidence missing from packet · Incident Handoff</title>
 <style>
-:root{color-scheme:dark;background:#101722;color:#eaf0fa;font:16px/1.55 system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0}main{max-width:930px;margin:0 auto;padding:3rem 1.25rem 4rem}
-header{border-bottom:1px solid #344358;padding-bottom:1.25rem}h1,h2,p{margin:0 0 .65rem}
-h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;letter-spacing:-.045em}
-h2{font-size:1.2rem}small,.muted,dt{color:#acbad0}a{color:#a8ceff;text-underline-offset:.22em}
-a:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.status{margin-top:1.4rem;padding:1.3rem 1.4rem;border:1px solid #465874;border-left:5px solid #eab970;border-radius:.6rem;background:#182435}
-.present{border-left-color:#72e1ad}.missing{border-left-color:#ff9e9e}
-.sample{margin-top:1rem;color:#f4cd88;font-weight:650}
-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.25rem 0}
-dl>div{background:#182435;padding:.65rem .85rem;border-radius:.35rem}
-dd{margin:0;overflow-wrap:anywhere}dt{font-size:.87rem}
-section{margin-top:1.45rem}.record{padding:1rem;background:#182435;border:1px solid #465874;border-radius:.5rem}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.6rem 0}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
-ul{padding:0;list-style:none}li{padding:.7rem .8rem;border-bottom:1px solid #344358}
-footer{margin-top:1.6rem;color:#acbad0}.status p:last-child,section>p:last-child{margin-bottom:0}
-@media(max-width:560px){main{padding-top:1.6rem}dl{grid-template-columns:1fr}}
-@media print{:root{color-scheme:light;background:white;color:black}.record,.status,dl>div{background:#f1f1f1}a,small,.muted,dt,footer,.sample{color:#222}}
+:root {
+  color-scheme: light;
+  --page: #eaf0ee; --panel: #fcfdfb; --ink: #142422; --muted: #4a6059;
+  --line: #ccd7d3; --night: #122622; --link: #0b5a48;
+  background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 61rem; margin: auto; padding: clamp(1.35rem, 4.5vw, 3.3rem) 1.15rem 3rem; }
+header { border-bottom: 1px solid #adbdba; padding-bottom: 1.05rem; }
+h1, h2, p { margin: 0 0 .6rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.05; letter-spacing: -.06em; }
+h2 { font-size: 1.12rem; letter-spacing: -.018em; }
+small, .muted, dt { color: var(--muted); }
+a { color: var(--link); font-weight: 650; text-underline-offset: .17em; }
+a:focus-visible { outline: 2px solid #22796b; outline-offset: 3px; }
+.status { margin-top: 1.2rem; padding: 1rem 1.2rem; border-radius: .55rem; background: var(--night);
+  border-left: .25rem solid #ffdc91; color: #edf6f0; }
+.status a { color: #b3f4d5; }
+.status a:focus-visible { outline-color: #e0fff1; }
+.status h2 { font-size: 1.42rem; }
+.present { border-left-color: #9cf1c9; }
+.missing { border-left-color: #ffa99d; }
+.sample { margin-top: .8rem; color: #744909; font-weight: 650; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .65rem; margin: 1rem 0; }
+dl > div { background: var(--panel); border: 1px solid var(--line); padding: .6rem .75rem; border-radius: .38rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+dt { font-size: .78rem; font-weight: 650; }
+section { margin-top: 1.25rem; }
+.record { padding: 1rem 1.1rem; color: #edf6f0; background: var(--night); border-radius: .55rem; }
+.record .muted { color: #c0d9ce; }
+.locator { display: block; color: #adf5cd; font-size: clamp(1rem, 2.2vw, 1.45rem); font-weight: 700; margin-bottom: .6rem; }
+.record > code + p { margin-top: .55rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .52rem 0 .78rem; font-size: .83rem; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+ul { padding: 0; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: .45rem; }
+li { padding: .67rem .78rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+li:last-child { border-bottom: 0; }
+footer { margin-top: 1.25rem; color: var(--muted); }
+.status p:last-child, section > p:last-child { margin-bottom: 0; }
+@media print {
+  :root { --page: white; --night: #e9f1ed; }
+  .record, .record .muted, .status, .status a, .locator { color: #14392c; }
+}
 </style>
 <main>
 <header><p><a href="../index.html">All cases</a></p><p class="muted">Incident Handoff</p><h1>QNX incident evidence</h1></header>
