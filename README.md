@@ -1,5 +1,47 @@
 # Incident Handoff
 
+**Proof, not a guess.** A QNX process crashes, the supervisor restarts it, and now two PIDs log the same error on the same boot. Incident Handoff tells the next shift which one actually failed, and hands over the receipts.
+
+![Which one actually crashed?](docs/media/02-two-pids.jpg)
+
+**Built solo** for the QNX Global Hackathon: one person, two machines, a real QNX 8.0 target.
+
+| | |
+|---|---|
+| **What** | Finds the exact QNX process behind an error, from its own retained `slog2` log. |
+| **Why** | A restart leaves two PIDs with one error. A wrong guess costs the next shift hours. |
+| **Who** | On-call and incident engineers running QNX 8.0 systems. |
+| **Proof** | Real same-boot crash on QNX 8.0.0 x86_64 (QEMU), 28 unit tests, 43/43 on the controlled benchmark (plain log search: 7/43). |
+
+## The workflow in pictures
+
+| 1. A real crash on QNX | 2. Same boot, two records |
+|---|---|
+| ![QNX 8.0 booting in QEMU and the probe crashing](docs/media/03-qnx-boot.jpg) | ![Native timestamps 277 ms apart](docs/media/04-277ms.jpg) |
+| **3. Verdict: the retained original** | **4. Same PID, different boot: rejected** |
+| ![Evidence review picks the original](docs/media/05-verdict.jpg) | ![Wrong-boot control excluded](docs/media/06-wrong-boot.jpg) |
+| **5. From crash to receipt** | **6. Benchmark: 43 of 43** |
+| ![Architecture from target capture to host receipt](docs/media/07-workflow.jpg) | ![Text match 7/43, identity filter 37/43, full verifier 43/43](docs/media/08-benchmark.jpg) |
+| **7. A handoff note for the ticket** | **8. What, why, who** |
+| ![Handoff note with boot, PID, source line and digest](docs/media/09-handoff-note.jpg) | ![Summary card](docs/media/10-what-why-who.jpg) |
+
+### How it was built: two machines, one incident
+
+```
+ Windows laptop (WSL2 Ubuntu)                      Mac (analysis)
+ ┌───────────────────────────────┐   evidence     ┌──────────────────────────────┐
+ │ QNX SDP 8.0 + qcc             │   packet (tar) │ python3 -m incident_handoff  │
+ │ QEMU → QNX 8.0.0 x86_64 guest │ ─────────────▶ │  verify boot, PID, instance, │
+ │   probe crashes (SIGABRT)     │   SSH + cksum  │  exact line, SHA-256 digest  │
+ │   replacement starts          │                │ → handoff note, JSON, HTML   │
+ │   slog2 + qtime boot captured │                └──────────────────────────────┘
+ └───────────────────────────────┘
+```
+
+---
+
+## The full story
+
 **The service is back. Nina still has to prove which instance failed.** On QNX, a replacement can log the identical fault on the same boot. Incident Handoff links the failed instance’s retained record and gives Nina a short handoff note with the boot ID, PID and source digest for the ticket.
 
 Clone or download the source, then run `python3 -m incident_handoff demo` from the project directory and open the path it prints. It needs no QNX installation. Try **Replacement only · identical event**, then **Original retained export**. To view the prebuilt native walkthrough, open `demo/index.html` in a browser.
