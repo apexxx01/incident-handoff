@@ -2,6 +2,8 @@
 
 **Proof, not a guess.** A QNX process crashes, the supervisor restarts it, and now two PIDs log the same error on the same boot. Incident Handoff tells the next shift which one actually failed, and hands over the receipts.
 
+**Live evidence review: [incident-handoff-qnx.vercel.app](https://incident-handoff-qnx.vercel.app)** (recorded from a real QNX 8.0 run)
+
 [![Watch the 3-minute demo](docs/media/02-two-pids.jpg)](https://youtu.be/HfH5lSshTeY)
 
 **[Watch the demo video (under 3 min)](https://youtu.be/HfH5lSshTeY)**
